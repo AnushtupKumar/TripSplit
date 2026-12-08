@@ -37,23 +37,16 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
+import {
+  StopFormDialog,
+  type StopFormState,
+} from '@/components/trip/stop-form-dialogs';
 import { geocodeLocation } from '@/lib/geocoding/nominatim';
 import { formatMoney } from '@/lib/finance/currency';
 import { cn } from '@/lib/utils';
@@ -103,16 +96,6 @@ const TRAVEL_MODES: Array<{
   { value: 'bike', label: 'Bike / Two-wheeler', Icon: Bike },
   { value: 'walk', label: 'Walking', Icon: Footprints },
 ];
-
-interface StopFormState {
-  name: string;
-  location: string;
-  arrivalAt: string;
-  departureAt: string;
-  durationLabel: string;
-  notes: string;
-  travelModeToNext: TravelMode;
-}
 
 const EMPTY_FORM: StopFormState = {
   name: '',
@@ -895,290 +878,42 @@ export function RoutePlanner({
       </div>
 
       {/* Add / Insert Stop Dialog */}
-      <Dialog
+      <StopFormDialog
         open={insertTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setInsertTarget(null);
-        }}
-      >
-        <DialogContent className="sm:max-w-md">
-          <form onSubmit={handleAddSubmit}>
-            <DialogHeader>
-              <DialogTitle>
-                {insertTarget?.mode === 'between'
-                  ? 'Insert Intermediate Stop'
-                  : 'Add Route Stop'}
-              </DialogTitle>
-              <DialogDescription>
-                {insertTarget?.mode === 'between'
-                  ? insertTarget.label
-                  : 'Add a new stop to your trip timeline. Coordinates are resolved automatically for the map.'}
-              </DialogDescription>
-            </DialogHeader>
-
-            <div className="grid gap-3.5 py-4">
-              <div className="grid gap-1.5">
-                <Label htmlFor="add-stop-name">Stop Name *</Label>
-                <Input
-                  id="add-stop-name"
-                  placeholder="e.g., Jaipur — Pink City"
-                  value={addForm.name}
-                  onChange={(e) =>
-                    setAddForm((prev) => ({ ...prev, name: e.target.value }))
-                  }
-                  required
-                />
-              </div>
-
-              <div className="grid gap-1.5">
-                <Label htmlFor="add-stop-location">
-                  Place / Address (for map)
-                </Label>
-                <Input
-                  id="add-stop-location"
-                  placeholder="e.g., Jaipur, Rajasthan, India"
-                  value={addForm.location}
-                  onChange={(e) =>
-                    setAddForm((prev) => ({
-                      ...prev,
-                      location: e.target.value,
-                    }))
-                  }
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="grid gap-1.5">
-                  <Label htmlFor="add-stop-arrival">Arrival</Label>
-                  <Input
-                    id="add-stop-arrival"
-                    type="datetime-local"
-                    value={addForm.arrivalAt}
-                    onChange={(e) =>
-                      setAddForm((prev) => ({
-                        ...prev,
-                        arrivalAt: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="add-stop-departure">Departure</Label>
-                  <Input
-                    id="add-stop-departure"
-                    type="datetime-local"
-                    value={addForm.departureAt}
-                    onChange={(e) =>
-                      setAddForm((prev) => ({
-                        ...prev,
-                        departureAt: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="grid gap-1.5">
-                  <Label htmlFor="add-stop-duration">Duration</Label>
-                  <Input
-                    id="add-stop-duration"
-                    placeholder="e.g., 2 nights, 4 hrs"
-                    value={addForm.durationLabel}
-                    onChange={(e) =>
-                      setAddForm((prev) => ({
-                        ...prev,
-                        durationLabel: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-
-                <div className="grid gap-1.5">
-                  <Label htmlFor="add-stop-mode">Travel Mode to Next</Label>
-                  <Select
-                    value={addForm.travelModeToNext}
-                    onValueChange={(value) =>
-                      setAddForm((prev) => ({
-                        ...prev,
-                        travelModeToNext: value as TravelMode,
-                      }))
-                    }
-                  >
-                    <SelectTrigger id="add-stop-mode" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {TRAVEL_MODES.map(({ value, label, Icon }) => (
-                        <SelectItem key={value} value={value}>
-                          <Icon className="size-3.5" />
-                          <span>{label}</span>
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
-              <div className="grid gap-1.5">
-                <Label htmlFor="add-stop-notes">Notes</Label>
-                <Textarea
-                  id="add-stop-notes"
-                  rows={2}
-                  placeholder="Hotel details, sightseeing spots, meeting point…"
-                  value={addForm.notes}
-                  onChange={(e) =>
-                    setAddForm((prev) => ({ ...prev, notes: e.target.value }))
-                  }
-                />
-              </div>
-            </div>
-
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setInsertTarget(null)}
-                disabled={isSubmittingAdd}
-              >
-                Cancel
-              </Button>
-              <Button type="submit" disabled={isSubmittingAdd}>
-                {isSubmittingAdd && (
-                  <Loader2 className="size-4 animate-spin" />
-                )}
-                Save Stop
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+        onClose={() => setInsertTarget(null)}
+        title={
+          insertTarget?.mode === 'between'
+            ? 'Insert Intermediate Stop'
+            : 'Add Route Stop'
+        }
+        description={
+          insertTarget?.mode === 'between'
+            ? insertTarget.label
+            : 'Add a new stop to your trip timeline. Coordinates are resolved automatically for the map.'
+        }
+        submitLabel="Save Stop"
+        form={addForm}
+        setForm={setAddForm}
+        isSubmitting={isSubmittingAdd}
+        onSubmit={handleAddSubmit}
+        showTravelMode
+        travelModes={TRAVEL_MODES}
+        idPrefix="add"
+      />
 
       {/* Edit Stop Dialog */}
-      <Dialog
+      <StopFormDialog
         open={editingStop !== null}
-        onOpenChange={(open) => {
-          if (!open) setEditingStop(null);
-        }}
-      >
-        <DialogContent className="sm:max-w-md">
-          <form onSubmit={handleEditSubmit}>
-            <DialogHeader>
-              <DialogTitle>Edit Route Stop</DialogTitle>
-              <DialogDescription>
-                Update stop details, schedule, or notes.
-              </DialogDescription>
-            </DialogHeader>
-
-            <div className="grid gap-3.5 py-4">
-              <div className="grid gap-1.5">
-                <Label htmlFor="edit-stop-name">Stop Name *</Label>
-                <Input
-                  id="edit-stop-name"
-                  value={editForm.name}
-                  onChange={(e) =>
-                    setEditForm((prev) => ({ ...prev, name: e.target.value }))
-                  }
-                  required
-                />
-              </div>
-
-              <div className="grid gap-1.5">
-                <Label htmlFor="edit-stop-location">
-                  Place / Address (for map)
-                </Label>
-                <Input
-                  id="edit-stop-location"
-                  placeholder="e.g., Udaipur, Rajasthan, India"
-                  value={editForm.location}
-                  onChange={(e) =>
-                    setEditForm((prev) => ({
-                      ...prev,
-                      location: e.target.value,
-                    }))
-                  }
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="grid gap-1.5">
-                  <Label htmlFor="edit-stop-arrival">Arrival</Label>
-                  <Input
-                    id="edit-stop-arrival"
-                    type="datetime-local"
-                    value={editForm.arrivalAt}
-                    onChange={(e) =>
-                      setEditForm((prev) => ({
-                        ...prev,
-                        arrivalAt: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="edit-stop-departure">Departure</Label>
-                  <Input
-                    id="edit-stop-departure"
-                    type="datetime-local"
-                    value={editForm.departureAt}
-                    onChange={(e) =>
-                      setEditForm((prev) => ({
-                        ...prev,
-                        departureAt: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-1.5">
-                <Label htmlFor="edit-stop-duration">Duration</Label>
-                <Input
-                  id="edit-stop-duration"
-                  placeholder="e.g., 2 nights, 4 hrs"
-                  value={editForm.durationLabel}
-                  onChange={(e) =>
-                    setEditForm((prev) => ({
-                      ...prev,
-                      durationLabel: e.target.value,
-                    }))
-                  }
-                />
-              </div>
-
-              <div className="grid gap-1.5">
-                <Label htmlFor="edit-stop-notes">Notes</Label>
-                <Textarea
-                  id="edit-stop-notes"
-                  rows={2}
-                  placeholder="Hotel details, sightseeing spots, meeting point…"
-                  value={editForm.notes}
-                  onChange={(e) =>
-                    setEditForm((prev) => ({ ...prev, notes: e.target.value }))
-                  }
-                />
-              </div>
-            </div>
-
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setEditingStop(null)}
-                disabled={isSubmittingEdit}
-              >
-                Cancel
-              </Button>
-              <Button type="submit" disabled={isSubmittingEdit}>
-                {isSubmittingEdit && (
-                  <Loader2 className="size-4 animate-spin" />
-                )}
-                Save Changes
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+        onClose={() => setEditingStop(null)}
+        title="Edit Route Stop"
+        description="Update stop details, schedule, or notes."
+        submitLabel="Save Changes"
+        form={editForm}
+        setForm={setEditForm}
+        isSubmitting={isSubmittingEdit}
+        onSubmit={handleEditSubmit}
+        idPrefix="edit"
+      />
     </div>
   );
 }

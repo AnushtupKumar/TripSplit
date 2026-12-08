@@ -42,6 +42,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  formatDisplayDate,
+  getInitials,
+  toDateTimeLocalValue,
+} from "@/lib/format";
 import type { Trip, TripMember } from "@/types/trip";
 
 export interface MembersPanelProps {
@@ -53,35 +58,6 @@ export interface MembersPanelProps {
     patch: Partial<TripMember>
   ) => Promise<void>;
   onAddMemberManually?: (name: string, joinedAt: string) => Promise<void>;
-}
-
-function toDateTimeLocalValue(isoString?: string | null): string {
-  const date = isoString ? new Date(isoString) : new Date();
-  const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${validDate.getFullYear()}-${pad(validDate.getMonth() + 1)}-${pad(
-    validDate.getDate()
-  )}T${pad(validDate.getHours())}:${pad(validDate.getMinutes())}`;
-}
-
-function formatDisplayDate(isoString: string): string {
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return isoString;
-  return new Intl.DateTimeFormat(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
-}
-
-function getInitials(name: string): string {
-  const trimmed = name.trim();
-  if (!trimmed) return "?";
-  const parts = trimmed.split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
 export function MembersPanel({

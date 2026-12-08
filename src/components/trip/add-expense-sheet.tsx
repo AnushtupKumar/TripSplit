@@ -61,6 +61,7 @@ import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { toDateTimeLocalValue } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 export interface AddExpenseSheetProps {
@@ -103,17 +104,6 @@ const CATEGORY_OPTIONS: {
   { value: 'shopping', label: 'Shopping', icon: ShoppingBag },
   { value: 'other', label: 'Other', icon: Package },
 ];
-
-function toDateTimeLocalValue(isoOrDate: string): string {
-  const d = new Date(isoOrDate);
-  if (Number.isNaN(d.getTime())) {
-    const now = new Date();
-    const offsetMs = now.getTimezoneOffset() * 60_000;
-    return new Date(now.getTime() - offsetMs).toISOString().slice(0, 16);
-  }
-  const offsetMs = d.getTimezoneOffset() * 60_000;
-  return new Date(d.getTime() - offsetMs).toISOString().slice(0, 16);
-}
 
 function safeNormalizeDay(dateInput: string): string | null {
   try {
