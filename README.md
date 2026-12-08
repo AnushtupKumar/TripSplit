@@ -37,7 +37,24 @@ It solves the messy reality of group travel: people join late, leave early, pay 
 - **Evaluator Role Switcher in Demo**: Switch active perspective between **Aman (Admin)**, **Riya (Member)**, **Karan (Member)**, and **Neha (Late Joiner)** directly from the trip header to test admin controls vs. member views instantly.
 - **Multi-Currency Conversion**: Log expenses in `INR`, `USD`, `EUR`, `GBP`, `JPY`, `AUD`, `CAD`, `SGD`, `THB`, or `AED` with automatic or custom exchange rates to the trip's base currency.
 - **WhatsApp, CSV & Print Settlement Export**: Copy a formatted WhatsApp settlement summary, download a CSV report of expenses and transfers, or print a clean report.
+- **1-Tap UPI Pay & Offline QR Codes**: Store optional member UPI IDs (`upiId`) to generate `upi://pay` deep links for mobile apps and scannable, zero-dependency SVG QR codes (`src/lib/qr.ts`) directly on Settlement cards.
+- **Stop-Linked Expenses & Spend Badges**: Link any expense to a Route Stop, view total spend per stop directly on the Route timeline, and jump straight into pre-bound expense entry via each stop's `+ Expense` button.
+- **Persistent Live Summary Strip & 1-Tap Presets**: Clickable 4-card summary strip (Total Spend, Your Net Balance, Route Stops, Active Members) above the workspace tabs, plus 1-tap expense presets (Dinner, Cab / Auto, Hotel Stay, Tickets, Tea / Snacks) for fast mobile entry.
 - **Light & Dark Theme**: System-aware Light/Dark/System theme toggle powered by `next-themes` and Tailwind CSS v4.
+
+---
+
+## Demo Video & Screenshots
+
+- **45-Second Demo Walkthrough Video (with Background Audio)**: [Watch `docs/tripsplit-demo.mp4`](./docs/tripsplit-demo.mp4) (1280×800 MP4 covering Light/Dark theme, Rajasthan multi-stop route & Leaflet map, late-joiner expense filtering, member invites, Recharts analytics, minimized settlement, and 1-tap UPI QR payment).
+
+| Landing (Dark) | Route Planner & Leaflet Map |
+| --- | --- |
+| ![Landing Dark](./docs/screenshots/02_landing_dark.png) | ![Route Map](./docs/screenshots/03_route_map.png) |
+
+| Late-Joiner Exclusion & Override | End-of-Trip Charts & UPI QR |
+| --- | --- |
+| ![Late Joiner](./docs/screenshots/07_late_joiner.png) | ![Settlement UPI QR](./docs/screenshots/12_upi_qr.png) |
 
 ---
 

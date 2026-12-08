@@ -371,7 +371,7 @@ function TripWorkspaceContent() {
                     isFirebaseConfigured ? "bg-emerald-500" : "bg-sky-500"
                   }`}
                 />
-                {isFirebaseConfigured ? "Firestore Live" : "Local Real-Time"}
+                {isFirebaseConfigured ? "Sync" : "Local Real-Time"}
               </Badge>
 
               {/* Demo Evaluator Role Switcher */}

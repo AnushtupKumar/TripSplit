@@ -275,7 +275,7 @@ export default function HomePage() {
                   isFirebaseConfigured ? "bg-emerald-500" : "bg-sky-500"
                 }`}
               />
-              {isFirebaseConfigured ? "Cloud Sync" : "Local Real-Time"}
+              {isFirebaseConfigured ? "Sync" : "Local Real-Time"}
             </Badge>
 
             {googleUser ? (
