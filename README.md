@@ -1,3 +1,5 @@
+
+
 # TripSplit — Collaborative Group Trip Planner & Expense Settlement
 
 **TripSplit** is a real-time collaborative group trip planner and expense-splitting web application built with Next.js, TypeScript, Tailwind CSS, and Firebase (with an automatic zero-config `localStorage` + `BroadcastChannel` real-time fallback).
@@ -47,6 +49,8 @@ It solves the messy reality of group travel: people join late, leave early, pay 
 ## Demo Video & Screenshots
 
 - **45-Second Demo Walkthrough Video (with Background Audio)**: [Watch `docs/tripsplit-demo.mp4`](./docs/tripsplit-demo.mp4) (1280×800 MP4 covering Light/Dark theme, Rajasthan multi-stop route & Leaflet map, late-joiner expense filtering, member invites, Recharts analytics, minimized settlement, and 1-tap UPI QR payment).
+
+https://github.com/user-attachments/assets/29380eb3-61c1-4ee8-bbf5-ab2ae7437623
 
 | Landing (Dark) | Route Planner & Leaflet Map |
 | --- | --- |
